@@ -1,4 +1,4 @@
-package com.natamus.compacthelpcommand.cmds;
+package com.serilum.compacthelpcommand.cmds;
 
 import com.google.common.collect.Iterables;
 import com.mojang.brigadier.CommandDispatcher;
@@ -8,13 +8,13 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.CommandNode;
+import com.natamus.collective.functions.ColourFunctions;
 import com.natamus.collective.functions.NumberFunctions;
 import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.compacthelpcommand.config.ConfigHandler;
+import com.serilum.compacthelpcommand.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -25,9 +25,6 @@ import java.util.Map;
 
 public class CommandHelp {
 	private static final SimpleCommandExceptionType ERROR_FAILED = new SimpleCommandExceptionType(Component.translatable("commands.help.failed"));
-
-	private static final ChatFormatting commandcolour = ChatFormatting.getById(ConfigHandler.commandColour);
-	private static final ChatFormatting subcommandcolour = ChatFormatting.getById(ConfigHandler.subcommandColour);
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("help")
@@ -46,7 +43,7 @@ public class CommandHelp {
 					return processHelpCommands(dispatcher, command, Integer.parseInt(fakecommand), command.getSource());
 				}
 
-	 			ParseResults<CommandSourceStack> parseResults = dispatcher.parse(StringArgumentType.getString(command, "command"), command.getSource());
+				ParseResults<CommandSourceStack> parseResults = dispatcher.parse(StringArgumentType.getString(command, "command"), command.getSource());
 				if (parseResults.getContext().getNodes().isEmpty()) {
 					throw ERROR_FAILED.create();
 				} else {
@@ -65,11 +62,11 @@ public class CommandHelp {
 							MutableComponent tc = Component.literal("");
 
 							MutableComponent tc0 = Component.literal("/" + stringCommand + " ");
-							tc0.withStyle(commandcolour);
+							tc0.withStyle(ColourFunctions.getById(ConfigHandler.commandColour));
 							tc.append(tc0);
 
 							MutableComponent tc1 = Component.literal(csuffix);
-							tc1.withStyle(subcommandcolour);
+							tc1.withStyle(ColourFunctions.getById(ConfigHandler.subcommandColour));
 							tc.append(tc1);
 							return tc;
 						}, false);
@@ -123,11 +120,11 @@ public class CommandHelp {
 					MutableComponent tc = Component.literal("");
 
 					MutableComponent tc0 = Component.literal(acmd);
-					tc0.withStyle(commandcolour);
+					tc0.withStyle(ColourFunctions.getById(ConfigHandler.commandColour));
 					tc.append(tc0);
 
 					MutableComponent tc1 = Component.literal(csuffix);
-					tc1.withStyle(subcommandcolour);
+					tc1.withStyle(ColourFunctions.getById(ConfigHandler.subcommandColour));
 					tc.append(tc1);
 
 					return tc;
