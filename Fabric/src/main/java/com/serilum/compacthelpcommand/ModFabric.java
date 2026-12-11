@@ -1,7 +1,7 @@
 package com.serilum.compacthelpcommand;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.compacthelpcommand.cmds.CommandHelp;
 import com.serilum.compacthelpcommand.util.Reference;
 import net.fabricmc.api.ModInitializer;

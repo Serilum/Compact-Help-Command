@@ -3,14 +3,14 @@ package com.serilum.compacthelpcommand.cmds;
 import com.google.common.collect.Iterables;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.CommandNode;
-import com.natamus.collective.functions.ColourFunctions;
-import com.natamus.collective.functions.NumberFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.ColourFunctions;
+import com.serilum.collective.functions.NumberFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.compacthelpcommand.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -31,19 +31,19 @@ public class CommandHelp {
 			.executes((command) -> {
 				return processHelpCommands(dispatcher, command, 1, command.getSource());
 			})
-			.then(Commands.argument("page", IntegerArgumentType.integer(0, 1000))
+			.then(Commands.argument("page", IntegerArgument.integer(0, 1000))
 			.executes((command) -> {
-				return processHelpCommands(dispatcher, command, IntegerArgumentType.getInteger(command, "page"), command.getSource());
+				return processHelpCommands(dispatcher, command, IntegerArgument.getInteger(command, "page"), command.getSource());
 			}))
-			.then(Commands.argument("command", StringArgumentType.greedyString())
+			.then(Commands.argument("command", StringArgument.greedyString())
 			.executes((command) -> {
-				String fakecommand = StringArgumentType.getString(command, "command");
+				String fakecommand = StringArgument.getString(command, "command");
 
 				if (NumberFunctions.isNumeric(fakecommand)) {
 					return processHelpCommands(dispatcher, command, Integer.parseInt(fakecommand), command.getSource());
 				}
 
-				ParseResults<CommandSourceStack> parseResults = dispatcher.parse(StringArgumentType.getString(command, "command"), command.getSource());
+				ParseResults<CommandSourceStack> parseResults = dispatcher.parse(StringArgument.getString(command, "command"), command.getSource());
 				if (parseResults.getContext().getNodes().isEmpty()) {
 					throw ERROR_FAILED.create();
 				} else {
