@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "compacthelpcommand",
-  "version": "3.1",
+  "version": "3.2",
 
   "name": "Compact Help Command",
   "description": "Modifies the standard /help command to be colourful and have multiple pages.",
@@ -23,7 +23,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.1",
     "java": ">=25",
-    "collective": ">=8.67"
+    "collective": ">=9.3"
   },
 
   "custom": {
@@ -41,10 +41,10 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
+	  " losivart",
 	  " MWS",
 	  " Tyler Behl"
   ]
