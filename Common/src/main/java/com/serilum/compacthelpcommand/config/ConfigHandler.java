@@ -20,7 +20,7 @@ public class ConfigHandler extends DuskConfig {
 			"When enabled, adds a space in front and behind a vertical bar in the subcommands."
 		));
 		configMetaData.put("amountCommandsPerPage", Arrays.asList(
-			"The message which will be sent to players when they use the /vote command."
+			"The amount of commands shown per /help page."
 		));
 		configMetaData.put("commandColour", Arrays.asList(
 			"The colour of the command in /help. The possible values are; 0: black, 1: dark_blue, 2: dark_green, 3: dark_aqua, 4: dark_red, 5: dark_purple, 6: gold, 7: gray, 8: dark_gray, 9: blue, 10: green, 11: aqua, 12: red, 13: light_purple, 14: yellow, 15: white."

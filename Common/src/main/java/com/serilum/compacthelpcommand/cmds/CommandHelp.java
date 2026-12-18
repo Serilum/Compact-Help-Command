@@ -90,7 +90,7 @@ public class CommandHelp {
 
 		int amountperpage = ConfigHandler.amountCommandsPerPage;
 		int totalcount = scmds.size();
-		int totalpages = (int)Math.ceil(totalcount / (float)amountperpage) + 1;
+		int totalpages = Math.max(1, (int)Math.ceil(totalcount / (float)amountperpage));
 
 		if (page <= 0) {
 			page = 1;

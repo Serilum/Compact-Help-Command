@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="compacthelpcommand"
-version="3.1"
+version="3.2"
 displayName="Compact Help Command"
 displayURL="https://serilum.com/mod/compact-help-command"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.compacthelpcommand]]
     modId="collective"
     mandatory=true
-    versionRange="[9.2,)"
+    versionRange="[9.3,)"
     ordering="NONE"
     side="BOTH"
 
